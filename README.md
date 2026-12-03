@@ -1,31 +1,83 @@
 # External Media Notes (وسائط خارجية)
 
-ملاحظات فيديو/صوت/صور تبقى **ملفاتها خارج الخزنة**، وتُبَث داخل Obsidian بلا نسخ ولا تضخيم للخزنة.
+<p align="center">
+  <a href="#التثبيت">التثبيت</a> ·
+  <a href="#الاستخدام">الاستخدام</a> ·
+  <a href="#الملاحظة-الناتجة">الملاحظة</a> ·
+  <a href="#الإعدادات">الإعدادات</a> ·
+  <a href="#الأسئلة-الشائعة">الأسئلة الشائعة</a> ·
+  <a href="#development">Development</a>
+</p>
+
+ملاحظات فيديو/صوت/صور/PDF ملفاتها **خارج الخزنة**، وتُبث داخل Obsidian دون نسخ أي ملف إلى الخزنة. تعمل مع Media Extended كمشغل رئيسي، وتضيف تسجيل دخول للمواقع التعليمية، مشغلاً خارجياً قابلاً للتخصيص، وقوالب ملاحظات جاهزة.
+
+| | |
+| --- | --- |
+| المنصة | سطح المكتب فقط (Windows / macOS / Linux) |
+| الحد الأدنى | Obsidian 1.9.0 |
+| اللغة | العربية / English |
+| الأذونات | لا تخرج من جهازك: خادم بث على `127.0.0.1` فقط، بلا حسابات وبلا تحليلات |
+| الملفات المدعومة | mp4 · m4v · mkv · webm · mov · avi · ogv · ts · mp3 · m4a · aac · wav · flac · ogg · oga · opus · png · jpg · jpeg · gif · webp · avif · bmp · svg · pdf · srt · vtt |
+
+---
 
 ## ما الذي تحلّه الإضافة
 
-- ملفات الوسائط الكبيرة (محاضرات، تسجيلات، أفلام) تبقى في مكانها على القرص أو على رابط/NAS، والخزنة لا تتحمّل شيئاً سوى ملاحظة Markdown صغيرة.
-- داخل الملاحظة يظهر مشغّل حقيقي (فيديو/صوت/صورة/PDF) مع دعم التقديم والتأخير (HTTP Range) بلا انتظار تحميل الملف كاملاً.
-- تكامل مع **Media Extended v4**: زر «فتح في Media Extended» ورابط `obsidian://mx-open` داخل الملاحظة، ووسم `![]()` عند اختيار ذلك.
+- ملفات الوسائط الكبيرة (محاضرات، تسجيلات، أرشيف) تبقى في مكانها — على القرص أو على رابط مباشر أو NAS — والخزنة لا تتحمل سوى ملاحظة Markdown صغيرة.
+- داخل الملاحظة يظهر مشغّل حقيقي مع تقديم/تأخير فوري (HTTP `Range`) دون تحميل الملف كاملاً.
+- كل شيء يبقى Markdown عادياً: الملاحظة قابلة للبحث والربط والوسم كأي ملاحظة، ولا صيغ مغلقة.
+
+## التثبيت
+
+من ريليز GitHub (يدوياً):
+
+1. نزّل `main.js` و`manifest.json` و`styles.css` من [أحدث ريليز](https://github.com/AlaaAdelTech/ext-media-notes/releases/latest).
+2. أنشئ المجلد `<vault>/.obsidian/plugins/ext-media-notes/` وانقل الملفات الثلاثة إليه.
+3. Obsidian ← الإعدادات ← الإضافات المجتمعية ← عطّل «الوضع المقيّد» إن كان مفعّلاً ← فعّل **External Media Notes**.
+
+أو من سطر الأوامر بعد بناء المشروع محلياً:
+
+```bash
+./scripts/install-local.sh /path/to/vault
+```
+
+> لا توجد نسخة للهاتف: الخادم المحلي يحتاج Electron/Node على سطح المكتب.
 
 ## الاستخدام
 
+### من قائمة المجلد (الطريقة الأساسية)
+
 1. انقر بزر الفأرة الأيمن على أي مجلد في مستكشف الملفات.
 2. اختر **إضافة محتوى مرئي** ← يظهر خياران:
-   - **من مستكشف الملفات…**: اختر الملف من جهازك (أو اسحبه وأفلته في النافذة).
-   - **من رابط…**: الصق رابطاً مباشراً لملف وسائط، أو رابط YouTube/Vimeo/Bilibili.
-3. اضبط العنوان ووقت البداية والوسوم، ثم **إنشاء الملاحظة**.
+   - **من مستكشف الملفات…**: اختر الملف من جهازك، أو اسحبه وأفلته في منطقة الإفلات داخل النافذة.
+   - **من رابط…**: الصق رابط ملف مباشر، أو رابط يوتيوب/Vimeo/Bilibili/Coursera/nicovideo.
+3. اضبط العنوان، وقت البداية (مثل `1:35` أو `95`)، الوسوم، والقالب، ثم **إنشاء الملاحظة**.
 
-تُنشأ ملاحظة كاملة في المجلد الذي اخترته، وتُفتح كأي ملاحظة في الخزنة. الملف الأصلي **لا يُنقل ولا يُنسخ**.
+تُنشأ ملاحظة كاملة في المجلد الذي اخترته وتُفتح كأي ملاحظة. الملف الأصلي **لا يُنقل ولا يُنسخ**، وتُضاف الملاحظة إلى فهرس المجلد إن كان مفعّلاً.
 
-طرق أخرى:
+### طرق أخرى
 
-- أيقونة الشريط الجانبي أو الأمر «إضافة محتوى مرئي…».
-- **لصق من الحافظة** من قائمة المجلد (إن كانت الحافظة تحتوي رابطاً أو مساراً).
-- رابط عميق: `obsidian://extmedia?src=%2Fmedia%2Flecture.mp4&title=Lecture&folder=Media&t=95`
-  — يصلح للاستخدام من المتصفح أو من تطبيقات أخرى (شارك ← Obsidian)، وينشئ المجلد إن لم يكن موجوداً.
+- أيقونة الشريط الجانبي، أو الأمر `إضافة محتوى مرئي` من لوحة الأوامر.
+- `لصق من الحافظة` من قائمة المجلد: إن كانت الحافظة تحوي رابطاً أو مساراً مطلقاً تُفتح النافذة معبأة مسبقاً.
+- رابط عميق من أي تطبيق (مشاركة ← Obsidian):
 
-## شكل الملاحظة
+```
+obsidian://extmedia?src=%2Fmedia%2Flecture.mp4&title=Lecture&folder=Media&t=95&template=course
+```
+
+| البارامتر | المعنى |
+| --- | --- |
+| `src` | مسار مطلق أو رابط (`url=` و`path=` مقبولان أيضاً) |
+| `title` | عنوان الملاحظة (وإلا يُشتق من اسم الملف/الرابط) |
+| `folder` | مجلد الخزنة الهدف (يُنشأ إن لم يوجد) |
+| `t` | وقت البداية (`95` أو `1:35`) |
+| `template` | مُعرّف قالب مسجّل في الإعدادات |
+| `tags` | وسوم مفصولة بفواصل |
+| `open` | `false` لمنع فتح الملاحظة بعد إنشائها |
+
+أوامر أخرى في لوحة الأوامر: `إضافة محتوى مرئي`، `لصق من الحافظة`، `نسخ رابط البث للملاحظة الحالية`، `فتح في Media Extended`، `تسجيل الدخول للمواقع التعليمية`، `تعيين مجلد افتراضي`، `إعادة تشغيل الخادم`.
+
+## الملاحظة الناتجة
 
 ````markdown
 ---
@@ -35,6 +87,7 @@ media-source-type: file
 media-src: "/media/lecture 01.mp4"
 media-extended: true
 media-start: 95
+media-template: Course lecture
 created: 2026-12-03 10:20
 tags: [media]
 ---
@@ -53,86 +106,180 @@ start: 95
 - 📁 [إظهار في مدير الملفات](obsidian://extmedia?em-action=reveal&em-path=%2Fmedia%2Flecture%2001.mp4)
 ````
 
-الملاحظة تخزّن **المسار الأصلي** لا رابط البث، لذلك تغيير المنفذ أو رمز الحماية لا يكسر الملاحظات القديمة.
+لماذا هذا الشكل مهم:
 
-## كيف تعمل البث
+- الملاحظة تخزّن **المسار الأصلي** لا رابط البث، لذلك تغيير المنفذ أو إعادة توليد رمز الحماية لا يكسر الملاحظات القديمة.
+- كتلة ` ```extmedia ` هي التي تُعرض كمشغّل داخل الملاحظة (تُقرأ عند العرض وتُحدَّث من الإعدادات دون تعديل الملاحظة).
+- `media-*` في الـ frontmatter تجعل الملاحظات قابلة للاستعلام عبر Dataview/Bases.
 
-- تشغّل الإضافة خادم HTTP صغيراً على `127.0.0.1` فقط، يدعم `Range` (تقديم/تأخير فوري) وأنواع MIME الصحيحة.
-- لا يقدّم الخادم إلا المسارات داخل **المجلدات المسموحة** وبالامتدادات المسموحة، ولا يقدّم أدلة.
-- رابط البث يحتوي رمزاً سرياً `/m/<token>/f/<base64url(path)>`، فلا يمكن لصفحة ويب خارجية (حتى مع ترويسة CORS) قراءة ملفاتك.
-- إن كان الملف **داخل الخزنة نفسها** فلن يُستخدم الخادم، بل `app://` الخاص بـ Obsidian.
+## بث الملفات الخارجية
+
+- تشغّل الإضافة خادم HTTP صغيراً على `127.0.0.1` فقط (لا يُسمع على الشبكة)، يدعم `Range` و`HEAD` وأنواع MIME الصحيحة.
+- يقدّم الخادم فقط: المسارات المطلقة داخل **المجلدات المسموحة**، بامتداد من **الامتدادات المسموحة**، ومع رمز secret صحيح في المسار `/m/<token>/f/<base64url(path)>` — فلا يستطيع أي موقع ويب (حتى مع CORS المفتوح) تخمين رابط لملفك أو قراءة مجلداتك، ولا يوجد عرض للأدلة.
+- إن كان الملف **داخل الخزنة** فلا يُستخدم الخادم إطلاقاً؛ تُستخدم روابط `app://` الخاصة بـ Obsidian.
+
+## المواقع المدعومة (يوتيوب والمواقع التعليمية)
+
+تصنيف تلقائي عند لصق أي رابط، مع تنبيه لحظي في نافذة الإنشاء يوضح ما سيحدث:
+
+| الفئة | أمثلة | ما يحدث |
+| --- | --- | --- |
+| تُشغَّل داخل Obsidian | YouTube، youtu.be، youtube-nocookie، Vimeo، Bilibili، Coursera، nicovideo | تُدمج عبر Media Extended (`![](…)` أو الكتلة)، مع زر «فتح في Media Extended» |
+| تُكتب كرابط | Udemy (و udemy.com.eg)، edX، Khan Academy، Skillshare، Pluralsight، TED، Twitch، Almentor، MaharaTech، Nagwa، Edraak، Rwaq، أكاديمية حسوب، archive.org، SoundCloud، … | الملاحظة تحمل رابطاً + تنبيه واضح، بدل مشغّل لا يعمل — هذه المواقع تمنع التضمين (X-Frame-Options/DRM) |
+| رابط ملف مباشر | أي `https://…/file.mp4` | يُبث داخل Obsidian عبر المشغل المدمج |
+
+القائمتان كاملتان في الإعدادات ← «المواقع المدعومة».
+
+### تسجيل الدخول للمواقع التعليمية
+
+من الإعدادات ← «حسابات المواقع التعليمية» (أو أمر `تسجيل الدخول للمواقع التعليمية`):
+
+- نافذة واحدة تعرض المواقع المدعومة؛ «فتح الموقع» يعرض **الصفحة الرسمية** للموقع داخل نافذة Obsidian لتسجيل الدخول بحسابك.
+- الجلسة تُحفظ في جلسة الخزنة نفسها، وMedia Extended يشاركها، فيشغّل المحتوى الذي يتطلب حساباً متى سمح الموقع بالتضمين.
+- بطاقة الملاحظة لموقع مسجّل تعرض زر «تسجيل الدخول» بجانب «فتح في المتصفح».
+- خيار «مكان فتح صفحات المواقع»: نافذة Obsidian (جلسة مشتركة، الافتراضي) أو المتصفح.
+
+**الأمان**: الإضافة لا ترى كلمة المرور إطلاقاً (تسجيل الدخول يحدث في صفحة الموقع نفسها)، لا تخزّن بيانات دخول، لا تنسخ كوكيز، لا تُحمّل أو تُكشط أي محتوى، ولا ترسل طلبات آلية — التصفح عادي تماماً، لذلك لا حظر ولا تعليق للحسابات. متصفحك الافتراضي خارج نطاق الإضافة.
+
+## المشغل الخارجي
+
+- الافتراضي **Haruna** (`haruna {file}`)؛ زر «فتح بالمشغل الخارجي» في بطاقة الملاحظة يشغّل الملف ويكمل من ثانية البداية إن كان المشغل يدعمها.
+- من الإعدادات: أضف مشغلات جاهزة (mpv، VLC، SMPlayer، مشغل النظام) أو مشغلاً مخصصاً (اسم أمر أو مسار كامل + وسائط)، واختر الافتراضي.
+- الوسائط تفهم `{file}` (مسار الملف) و`{time}` (ثانية البداية). وسيط يحمل `{time}` **يُحذف تلقائياً** إن لم يكن هناك وقت بدء — مثال: `mpv --start={time} {file}` أو `vlc --start-time={time} {file}`.
+- المشغل يُشغَّل منفصلاً عن Obsidian (`detached`)، فإغلاق الخزنة لا يغلق التشغيل.
+- إن لم يُعثر على الأمر يظهر تنبيه يذكر الاسم المطلوب تصحيحه في الإعدادات.
+
+## القوالب
+
+- قالبان جاهزان: **Note** (الافتراضي: مشغل + روابط) و**Course lecture** بمعلومات المقرر.
+- من الإعدادات ← «قوالب الملاحظات»: أضف قوالبك، عدّل الاسم والنص، احذف، واختر القالب الافتراضي.
+- عند إنشاء ملاحظة تختار القالب المناسب للمحاضرة من قائمة داخل النافذة (الافتراضي محدد مسبقاً)؛ والقالب المستخدم يُسجَّل في الخصائص `media-template`.
+- قالب «Course lecture» الافتراضي:
+
+```text
+{{player}}
+
+Course Information
+Academic Year: [Academic Year]
+Semester: [Semester]
+Course: [Course Name]
+Unit / Module: [Unit / Module]
+Lesson: [Lesson Number]
+Lecture Title: {{title}}
+Instructor: [Instructor Name]
+Date: {{day}} | {{hijriDate}} هـ
+Day & Month: {{dayName}} | {{hijriMonth}} - {{gregMonth}}
+
+{{links}}
+```
+
+| المتغير | القيمة |
+| --- | --- |
+| `{{player}}` | مشغّل الوسائط (كتلة `extmedia` أو دمج Media Extended أو `<video>` حسب طريقة العرض) |
+| `{{links}}` | قسم الروابط (Media Extended / المشغل الخارجي / إظهار في مدير الملفات) |
+| `{{title}}` · `{{src}}` · `{{kind}}` · `{{start}}` | عنوان الملاحظة، المسار/الرابط، النوع، وقت البداية منسّقاً |
+| `{{day}}` | التاريخ الميلادي `YYYY-MM-DD` |
+| `{{dayName}}` · `{{gregMonth}}` | اسم اليوم واسم الشهر الميلادي بلغة الواجهة |
+| `{{hijriDate}}` | التاريخ الهجري (أم القرار) بصيغة `DD-MM-YYYY` |
+| `{{hijriMonth}}` | اسم الشهر الهجري بلغة الواجهة |
+| `{{date}}` | ختم الإنشاء الكامل `YYYY-MM-DD HH:mm` |
+| `{{tags}}` · `{{fileName}}` · `{{hostedSite}}` | وسوم الملاحظة، اسم ملف آمن، فئة الموقع (`embed`/`browser`) |
+| `{{streamUrl}}` · `{{mxUri}}` | رابط البث الحالي ورابط `mx-open` (متقدم؛ غير ضروري عادة) |
+
+أي نص آخر — مثل `[Academic Year]` — يبقى كما هو في الملاحظة لتعبئته لاحقاً. القالب المستخدم يُطبَّق عند الإنشاء فقط؛ تعديل القالب لاحقاً لا يغيّر الملاحظات القديمة.
 
 ## الإعدادات
 
-| الإعداد | الوصف |
-| --- | --- |
-| لغة الواجهة | العربية / English |
-| طريقة العرض | `مشغل الإضافة` (موصى به) / `وسم Media Extended` / `HTML خام` |
-| فتح الملاحظة بعد الإنشاء | تشغيل أو إيقاف |
-| السماح تلقائياً بمجلد الملف | يضيف مجلد الملف المختار إلى المجلدات المسموحة |
-| مجلد الوسائط الافتراضي | مكان الملاحظات عند استخدام لوحة الأوامر |
-| نمط اسم الملف | `{{title}} {{date}} {{kind}}` |
-| قالب الملاحظة | `{{player}} {{links}} {{title}} {{src}} {{kind}} {{hostedSite}} {{start}} {{date}} {{tags}} {{streamUrl}} {{mxUri}}` |
-| تشغيل الخادم | مع بدء الإضافة |
-| المنفذ | افتراضي `45789` |
-| رمز الحماية | زر نسخ + توليد رمز جديد (لا يكسر الملاحظات) |
-| المجلدات المسموحة | قائمة فارغة = أي مسار بامتداد مسموح |
-| الامتدادات المسموحة | قائمة فارغة = الامتدادات المدمجة (mp4, mkv, mp3, …) |
-| دمج Media Extended | زر + روابط mx-open |
-| المواقع المدعومة | تصنيف المواقع: يُشغَّل داخل Obsidian أو يُكتب كرابط |
-| فهرس المجلد | ملف فهرس داخل كل مجلد يُدرج فيه رابط كل ملاحظة |
-| ارتفاع المشغل | 0 = تلقائي |
-| تبويب جديد للملاحظة | مُعطَّل = إعادة استخدام التبويب الحالي |
-| مكان فتح صفحات المواقع | نافذة Obsidian (جلسة مشتركة مع Media Extended) أو المتصفح |
-| المشغل الخارجي | Haruna افتراضياً؛ أضف mpv/VLC/SMPlayer أو أمراً مخصصاً واختر الافتراضي |
-| قوالب الملاحظات | عدة قوالب قابلة للتعديل، قالب افتراضي، واختيار القالب لكل محاضرة |
+| الإعداد | الافتراضي | الوصف |
+| --- | --- | --- |
+| لغة الواجهة | English | العربية / English (تؤثر أيضاً على أسماء الأيام والشهور في القوالب) |
+| طريقة العرض | وسوم Media Extended | `وسم Media Extended` (الموصى به) / `مشغل الإضافة` / `HTML خام` — انظر الأسئلة الشائعة |
+| فتح الملاحظة بعد الإنشاء | مفعّل | يفتح الملاحظة في التبويب الحالي |
+| فتح الملاحظة في تبويب جديد | معطّل | بدل إعادة استخدام التبويب الحالي |
+| مجلد الوسائط الافتراضي | `/` | هدف الملاحظات عند الاستخدام من لوحة الأوامر/الشريط |
+| نمط اسم الملف | `{{title}}` | متاح فيه `{{title}} {{date}} {{kind}} {{src}}`؛ تُضاف لاحقة عند التكرار |
+| قوالب الملاحظات | Note + Course lecture | إضافة/تعديل/حذف + القالب الافتراضي |
+| المشغل الخارجي | Haruna | قائمة مشغلات + الافتراضي + وسائط `{file}`/`{time}` |
+| تشغيل الخادم | مفعّل | بدء خادم البث مع الإضافة |
+| المنفذ | `45789` | من 1024 إلى 65535 |
+| رمز الحماية | يُولَّد تلقائياً | نسخ/توليد جديد (لا يكسر الملاحظات القديمة) |
+| المجلدات المسموحة | فارغة | فارغة = أي مسار بامتداد مسموح؛ زر «إضافة مجلد» من منتقي الملفات |
+| الامتدادات المسموحة | فارغة | فارغة = القائمة المدمجة أعلاه |
+| السماح تلقائياً بمجلد الملف | مفعّل | يضيف مجلد الملف المختار إلى المجلدات المسموحة |
+| فهرس المجلد | مفعّل (`_media-index`) | يُدرج رابط كل ملاحظة جديدة تحت عنوان المجلد في ملف الفهرس |
+| ارتفاع المشغل | 0 (تلقائي) | بالبكسل؛ يمكن تجاوزه بـ `height:` داخل الكتلة |
+| دمج Media Extended | مفعّل | زر «فتح في Media Extended» + روابط `mx-open` |
+| مكان فتح صفحات المواقع | نافذة Obsidian | جلسة مشتركة مع Media Extended، أو المتصفح |
 
-## حسابات المواقع التعليمية
+## الأسئلة الشائعة
 
-من الإعدادات ← «حسابات المواقع التعليمية» (أو أمر «تسجيل الدخول للمواقع التعليمية»):
+**ما الفرق بين طرق العرض؟**
+- `وسم Media Extended` (الافتراضي): الملاحظة تحمل `![](…)` أو المسار الأصلي، ويشغّل Media Extended الوسائط — نقاط زمنية واختصارات كاملة، والملاحظة أنظف.
+- `مشغل الإضافة`: كتلة ` ```extmedia ` تُعرض بمشغّل الإضافة الداخلي — يعمل حتى بدون Media Extended، ويقرأ المسار عند العرض فيبقى صحيحاً بعد أي تغيير في المنفذ/الرمز.
+- `HTML خام`: يكتب رابط البث الفعلي داخل `<video>`؛ أنعط أداءً أحياناً لكنه **يخزّن** المنفذ والرمز في الملاحظة، فتغيّرهما يكسرها — لذلك ليس الموصى به.
+- إن كانت طريقة العرض «وسم Media Extended» وMedia Extended غير مفعّل عند الإنشاء، تسقط الإضافة تلقائياً إلى «مشغل الإضافة» لتلك الملاحظة حتى لا تُنشأ ملاحظة بلا مشغّل.
 
-- قائمة مواقع جاهزة: Udemy (و udemy.com.eg)، Coursera، edX، Skillshare، Pluralsight، Khan Academy، TED، Twitch، Vimeo، Bilibili، Niconico، Almentor، MaharaTech، Nagwa، Edraak، Rwaq، أكاديمية حسوب، YouTube.
-- «فتح الموقع» يعرض الصفحة الرسمية داخل نافذة Obsidian لتسجيل الدخول بحسابك؛ الجلسة تبقى محفوظة في الخزنة، وMedia Extended يشاركها فيشغّل المحتوى الذي يتطلب حساباً.
-- أمان: لا تُخزَّن كلمات المرور، ولا يُحمَّل أو يُكشط أي محتوى، ولا تُرسَل طلبات آلية — تسجيل الدخول تصفح عادي، فلا حظر ولا تعليق للحسابات.
-- المواقع التي تمنع التضمين (Udemy، Coursera، edX) تُكتب ملاحظاتها كرابط، ويُفتح المحتوى في نافذة الجلسة نفسها.
+**ملفي MKV/HEVC لا يعمل؟** Chromium (محرك Obsidian) لا يفك ترميزات معينة. الحل: زر «فتح بالمشغل الخارجي» — Haruna/mpv/VLC يشغّلون كل شيء تقريباً.
 
-## المشغل الخارجي والقوالب
+**هل تُرفع ملفاتي لأي مكان؟** لا. الخادم يعمل على `127.0.0.1` داخل جهازك فقط، ولا توجد أي خدمة سحابية أو تحليلات.
 
-- «فتح بالمشغل الخارجي» يشغّل الملف بالمشغل الافتراضي (**Haruna**) ويكمل من ثانية البداية المكتوبة في الملاحظة إن كان المشغل يدعمها.
-- من الإعدادات: أضف مشغلات معروفة (mpv، VLC، SMPlayer، مشغل النظام) أو مشغلاً مخصصاً بأمر ووسائط، واختر الافتراضي. الوسائط تفهم `{file}` (مسار الملف) و`{time}` (ثانية البداية)، ووسيط مثل `--start={time}` يُحذف تلقائياً إن لم يكن هناك وقت بدء.
-- القوالب: «Note» الافتراضي و«Course lecture» الجاهز؛ أضف قوالبك وعدّلها واحذفها، واختر القالب الافتراضي، أو اختر قالباً مناسباً لكل محاضرة من نافذة «إضافة محتوى مرئي».
-- متغيرات جاهزة للقوالب: `{{player}}` `{{links}}` `{{title}}` `{{kind}}` `{{start}}` `{{date}}` `{{day}}` `{{dayName}}` `{{gregMonth}}` `{{hijriDate}}` (هجري أم القرار) `{{hijriMonth}}` `{{tags}}` `{{fileName}}` — وأي نص آخر مثل `[Academic Year]` يبقى كما هو لتعبئته داخل الملاحظة.
-- القالب المستخدم يُسجَّل في خصائص الملاحظة (`media-template`)، ويمكن تحديده من خارج Obsidian عبر `obsidian://extmedia?...&template=<اسم القالب>`.
+**هل الإضافة تخزن كلمة مرور مواقعي؟** لا، ولا تراها أصلاً: تسجيل الدخول يحدث في صفحة الموقع الرسمية نفسها داخل نافذة Obsidian، والجلسة تبقى على جهازك.
+
+**غيّرت المنفذ/الرمز فهل انكسرت ملاحظاتي؟** لا، إلا في طريقة `HTML خام` (مكتوب فيها رابط كامل) — لذلك هي ليست الافتراضية.
+
+**على الهاتف؟** غير مدعوم: الخادم المحلي يحتاج سطح المكتب. الملاحظات تُقرأ كنص عادي على الهاتف.
+
+**هل أستطيع مشاركة الخزنة بين أجهزة؟** نعم عبر المزامنة: الملاحظات نصية وخفيفة؛ على كل جهاز تضبط مسارات مجلدات الوسائط المحلية (أو تستخدم روابط مباشرة).
+
+**هل النسخ من الحافظة يلمس الملف؟** لا، يقرأ نصاً فقط.
 
 ## حدود معروفة
 
-- سطح المكتب فقط (يحتاج Node/Electron للخادم). خزنة الهاتف لا تشغّل الخادم.
-- صيغ الحاوية غير المدعومة في Chromium (مثل MKV بترميز HEVC) قد لا تُشغّل داخل Obsidian؛ استخدم زر «فتح بالمشغل الخارجي».
-- `HTML خام` يخزّن رابط البث الحالي، فيتأثر بتغيير المنفذ أو الرمز — لذلك يبقى `مشغل الإضافة` هو الموصى به.
+- سطح المكتب فقط.
+- المواقع التي تمنع التضمين (Udemy، Coursera، edX، …) لا يمكن تشغيلها داخل Obsidian تقنياً (X-Frame-Options/DRM) — لذلك تُكتب كرابط وتُفتح في نافذة الجلسة أو المتصفح.
+- ترميزات لا يدعمها Chromium (مثل HEVC داخل MKV) تُشغَّل بالمشغل الخارجي بدلاً من المشغل الداخلي.
+- ملفات الترجمة `.srt`/`.vtt` تُقدَّم كملفات مساندة ولا تُدمج تلقائياً في المشغل.
 
-## التطوير
+## استكشاف الأخطاء
+
+| المشكلة | السبب المحتمل والحل |
+| --- | --- |
+| «المسار خارج المجلدات المسموحة» | أضف مجلد الملف من الإعدادات (أو فعّل «السماح تلقائياً بمجلد الملف»)؛ الزر الموجود في بطاقة الملاحظة يفعلها بضغطة |
+| «نوع الملف غير مسموح» | أضف الامتداد إلى «الامتدادات المسموحة» أو أفرغ القائمة |
+| «الخادم متوقف» | شغّل الخادم من زر البطاقة أو أمر «إعادة تشغيل الخادم»؛ تحقق من خلو المنفذ |
+| تنبيه «لم يُعثر على المشغل» | صحّح اسم الأمر أو ضع المسار الكامل في إعدادات المشغل الخارجي |
+| صفحة يوتيوب لا تعمل داخل الملاحظة | تأكد أن Media Extended مثبت ومفعّل، وأن «دمج Media Extended» مفعّل |
+| الروابط `obsidian://` لا تعمل من متصفح آخر | تحتاج تثبيت الإضافة وتفعيلها على هذا الجهاز؛ Obsidian يستقبل الرابط ويوجّهه |
+
+## Development
 
 ```bash
 npm install
 npm run dev        # esbuild في وضع المراقبة
-npm run typecheck
-npm test           # vitest: مسارات، بنّاء الملاحظات، خادم البث
-npm run build      # ينتج main.js
+npm run typecheck  # tsc --noEmit
+npm test           # vitest: المسارات، بنّاء الملاحظات، خادم البث، القوالب، المشغلات
+npm run build      # typecheck + إنتاج main.js
 ./scripts/install-local.sh /path/to/vault
 ```
 
----
+- البنية: `src/main.ts` (دورة الحياة والأوامر) · `src/server.ts` (بث Range) · `src/note.ts` (بناء الملاحظة) · `src/paths.ts` (التصنيف والامتدادات) · `src/sites.ts` (حسابات المواقع) · `src/players.ts` (المشغل الخارجي) · `src/templates.ts` (القوالب) · `src/ui/*` (النوافذ والمشغل والإعدادات).
+- إصدار جديد: حدّث `manifest.json` + `package.json` + `versions.json` + `CHANGELOG.md`، ثم اعمل tag بنفس الإصدار وأرفق `main.js` و`manifest.json` و`styles.css` في الريليز.
+- الاختبارات: `npx vitest run` — 74 اختباراً تغطي البث والقوالب والمشغلات وتصنيف المواقع.
 
 ## English summary
 
-Keep video/audio/image files **outside the vault** and still play them inline in notes:
+Keep video/audio/image/PDF files **outside the vault** and still play them inline:
 
-- Right-click a folder → **Add external media** → pick a file from disk or paste a URL.
-- A small `.md` note is created in that folder; nothing is copied into the vault.
-- A loopback-only HTTP server with `Range` support streams local files (token-protected, folder allow-list).
-- Configurable external player (Haruna by default, plus mpv/VLC/SMPlayer/system or any custom command with `{file}`/`{time}` arguments) and multiple editable note templates with a per-lecture picker; dates fill in automatically, including the Umm al-Qura Hijri date.
-- Media Extended is the default player (`embedMode: media-extended`); created notes reuse the current tab unless “Open the note in a new tab” is enabled.
-- Accounts: a curated site list opens each platform’s own page in an Obsidian window, so the sign-in lives in the vault session that Media Extended shares. No credentials are stored, nothing is downloaded or scraped, and no automated requests are sent.
-- Media Extended v4 integration: `obsidian://mx-open` links and an “Open in Media Extended” button.
-- Supported sites: YouTube/Vimeo/Coursera/nicovideo pages play in-app through Media Extended; known non-embeddable sites (Udemy, edX, Khan Academy, Twitch, Almentor, …) are written as a link with a clear notice instead of a dead player.
-- Desktop only. Notes store the original path/URL, so changing the port or token never breaks them.
+- Right-click a folder → **Add external media** → pick a file (or drag & drop) or paste a URL/YouTube/Coursera link.
+- A small `.md` note is created in that folder; nothing is copied into the vault. Notes store the original path/URL, so changing the port or token never breaks them.
+- A loopback-only HTTP server with `Range` support streams local files (token in the path, folder + extension allow-lists, no directory listing).
+- **Media Extended is the main player** (`embedMode: media-extended`), with automatic fallback to the built-in player when it is absent; created notes reuse the current tab unless “Open the note in a new tab” is enabled.
+- **Accounts**: a curated site list (Udemy, Coursera, edX, Khan Academy, MaharaTech, Almentor, Nagwa, …) opens each platform’s own page in an Obsidian window, so the sign-in lives in the vault session that Media Extended shares. No credentials are stored, nothing is downloaded or scraped, and no automated requests are sent.
+- **External player**: Haruna by default, plus mpv/VLC/SMPlayer/system or any custom command with `{file}`/`{time}` arguments (the time argument is dropped when there is no start time).
+- **Templates**: multiple editable templates with a per-lecture picker; dates fill in automatically, including the Umm al-Qura Hijri date.
+- Supported sites: YouTube/Vimeo/Coursera/nicovideo pages play in-app through Media Extended; known non-embeddable sites are written as a link with a clear notice instead of a dead player.
+- Desktop only (Obsidian ≥ 1.9.0).
+
+## License
+
+MIT
