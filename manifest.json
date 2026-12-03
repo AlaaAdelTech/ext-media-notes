@@ -1,0 +1,10 @@
+{
+  "id": "ext-media-notes",
+  "name": "External Media Notes",
+  "version": "1.0.0",
+  "minAppVersion": "1.9.0",
+  "description": "Keep video/audio/image files outside the vault and still play them inline: stream local files or URLs into notes, with Media Extended integration.",
+  "author": "AlaaAdelTech",
+  "authorUrl": "https://github.com/AlaaAdelTech",
+  "isDesktopOnly": true
+}
